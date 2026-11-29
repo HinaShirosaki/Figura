@@ -1,6 +1,7 @@
 // Japanese preview; other messages fall back to English.
 (function(root){const all=root.HikariUiTranslations=root.HikariUiTranslations||{};all["ja"]={...(all["ja"]||{}),figura:{
   "pngExport.title": "PNG をエクスポート",
+  "dialog.close": "閉じる",
   "pngExport.resolution": "解像度（PPI）",
   "pngExport.hint": "現在のピクセル寸法で印刷解像度を設定します。",
   "illustrationMenu.actions": "イラストの操作",
@@ -198,6 +199,8 @@
   "full.2df3bdea": "選択項目をグループ化",
   "full.8fc6a9b3": "グループ解除（⌘⇧G / Ctrl+Shift+G）",
   "full.460af6ed": "グループ解除",
+  "full.42453e5a": "グループを編集",
+  "full.11369292": "グループの編集を終了",
   "full.d67ce352": "配置と整列",
   "full.5e7d57e": "整列",
   "full.486b6923": "選択項目を整列",
@@ -461,5 +464,7 @@
   "full.eb1ceb18": "これらの画像にテキストがないことを確認しました。ラベルは別のテキストレイヤーに配置してください。",
   "full.e12e1e4c": "{p1} 個中 {p0} 個目を読み込み中…",
   "full.1e1c2052": "{p1} 個中 {p0} 個のアセットを読み込みました。{p2}",
-  "full.a5d2a35f": "{count} 個のアセットを読み込みました"
+  "full.a5d2a35f": "{count} 個のアセットを読み込みました",
+  "full.e760f205": "ドロップしてキャンバスに配置",
+  "full.174f534b": "画像をドロップしてアセットとして保存"
 }};if(typeof module==='object'&&module.exports)module.exports=all;}(typeof window==='object'?window:globalThis));

@@ -16,8 +16,8 @@
 * { box-sizing: border-box; }
 html, body { height: 100%; overflow: hidden; }
 body {
-  --rail-hover: color-mix(in srgb, var(--theme-surface-subtle) 28%, transparent);
-  --rail-selected: color-mix(in srgb, var(--theme-surface-subtle) 78%, transparent);
+  --rail-hover: var(--theme-rail-hover, color-mix(in srgb, var(--theme-surface-subtle) 28%, transparent));
+  --rail-selected: var(--theme-rail-selected, color-mix(in srgb, var(--theme-surface-subtle) 78%, transparent));
   --rail-focus: color-mix(in srgb, var(--theme-focus) 22%, transparent);
   margin: 0;
   background: var(--theme-background);
@@ -42,7 +42,7 @@ button:disabled { opacity: .5; cursor: default; }
 input, select, textarea { background: var(--theme-surface-elevated); border: 1px solid var(--theme-border); border-radius: 6px; padding: 6px 8px; min-width: 0; width: 100%; }
 input::placeholder, textarea::placeholder { color: var(--theme-text-muted); }
 textarea { resize: vertical; }
-.canvas-text-editor { position: fixed; z-index: 10; left: 0; top: 0; margin: 0; min-width: 0; border: 0; border-radius: 0; resize: none; overflow: hidden; transform-origin: 0 0; background: #ffffff; color-scheme: light; outline: 1px solid var(--theme-accent); outline-offset: 1px; font-optical-sizing: none; font-kerning: normal; font-synthesis: style; }
+.canvas-text-editor { position: fixed; z-index: 1; left: 0; top: 0; margin: 0; min-width: 0; border: 0; border-radius: 0; resize: none; overflow: hidden; transform-origin: 0 0; background: #ffffff; color-scheme: light; outline: 1px solid var(--theme-accent); outline-offset: 1px; font-optical-sizing: none; font-kerning: normal; font-synthesis: style; }
 .canvas-text-editor:focus-visible { outline-width: 1px; outline-offset: 1px; }
 .illustration-workspace {
   position: relative;
@@ -52,7 +52,7 @@ textarea { resize: vertical; }
   min-height: 0;
   overflow: hidden;
 }
-.illustrations-rail { min-width: 0; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 0; padding: 0; overflow: hidden; background: var(--theme-surface-elevated); border-right: 1px solid var(--theme-border); }
+.illustrations-rail { min-width: 0; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 0; padding: 0; overflow: hidden; background: var(--theme-rail-background, var(--theme-surface-elevated)); border-right: 1px solid var(--theme-border); }
 .illustrations-pinned { display: grid; align-content: start; gap: 12px; padding: 14px calc(16px + var(--theme-scrollbar-size)) 12px 16px; border-bottom: 1px solid var(--theme-border-soft); }
 .illustration-workspace.is-left-rail-folded { grid-template-columns: minmax(0, 1fr); }
 .is-left-rail-folded #toggle-illustrations .ui-icon { transform: rotate(180deg); }
@@ -230,6 +230,13 @@ body.theme-night .canvas-context-menu > .danger-button:is(:hover, :focus-visible
 .canvas-stage { display: flex; align-items: safe center; justify-content: safe center; min-width: 0; min-height: 0; width: 100%; padding: 12px; background: transparent; overflow: auto; outline: none; }
 .canvas-stage > svg { display: block; flex: 0 0 auto; touch-action: none; box-shadow: 0 1px 6px var(--theme-shadow-color-subtle); }
 .canvas-stage.is-file-drop > svg { outline: 2px dashed var(--theme-accent); outline-offset: 4px; }
+/* Matches Hikari's .app-file-drop-ring. */
+.file-drop-ring { position: fixed; z-index: 2147483000; display: grid; place-items: center; border-radius: 12px; background: color-mix(in srgb, color-mix(in srgb, var(--theme-accent) 8%, var(--theme-surface)) 90%, transparent); backdrop-filter: blur(3px); pointer-events: none; }
+.file-drop-ring[hidden] { display: none; }
+.file-drop-ring::before { content: ""; position: absolute; inset: 8px; border: 2px dashed var(--theme-accent); border-radius: 10px; }
+.file-drop-ring::after { content: attr(data-caption); position: relative; max-width: min(28em, calc(100% - 48px)); padding: 6px 14px; border-radius: 16px; background: var(--theme-accent); color: var(--theme-text-on-accent); font-weight: 600; text-align: center; box-shadow: 0 2px 10px var(--theme-shadow-color-subtle); }
+.file-drop-ring.is-placement { place-items: start center; padding-top: 20px; background: none; backdrop-filter: none; }
+.file-drop-ring.is-placement::before { content: none; }
 .canvas-stage:focus-visible:not(.pointer-focus) > svg { outline: 2px solid var(--theme-focus); outline-offset: -2px; }
 .main-stage-wrap:has(.canvas-crop-overlay) { min-height: 240px; }
 [data-object-id], .selection-move { cursor: move; outline: none; }
@@ -237,6 +244,8 @@ body.theme-night .canvas-context-menu > .danger-button:is(:hover, :focus-visible
 .selection > rect { stroke: var(--theme-accent); }
 .selection-member { stroke: var(--theme-accent); stroke-dasharray: 3 2; }
 .selection-toolbar { position: absolute; z-index: 30; display: flex; align-items: center; gap: 2px; padding: 4px; max-width: calc(100% - 16px); background: var(--theme-surface-elevated); border: 1px solid var(--theme-border); border-radius: 9px; box-shadow: 0 3px 14px var(--theme-shadow-color-subtle); }
+.selection-toolbar:not(.is-editing-group) { left: var(--selection-toolbar-left); top: var(--selection-toolbar-top); }
+.selection-toolbar.is-editing-group { top: calc(var(--canvas-ruler-size) + 8px); right: 8px; }
 .selection-toolbar .icon-button { flex-shrink: 0; width: 30px; height: 30px; }
 .selection-toolbar-separator { height: 18px; border-left: 1px solid var(--theme-border); margin: 0 2px; }
 .workspace-tools .popover.is-selection-menu .popover-panel { left: var(--selection-menu-left); right: auto; top: var(--selection-menu-top); max-width: calc(100vw - 16px); max-height: calc(100vh - 16px); overflow-y: auto; }
@@ -249,7 +258,7 @@ body.theme-night .canvas-context-menu > .danger-button:is(:hover, :focus-visible
 .smart-guide-label { fill: #8258c2; stroke: #fff; paint-order: stroke; font-family: Arial, sans-serif; stroke-linejoin: round; }
 .smart-guide-toggle { padding: 8px 8px 0; margin-bottom: 4px; font-size: .75rem; color: var(--theme-text); cursor: pointer; }
 .smart-guide-hint { margin: 0 8px 6px; max-width: 190px; color: var(--theme-text-muted); font-size: .6875rem; line-height: 1.5; }
-.is-area-selecting .selection, .is-area-selecting .selection-members { display: none; }
+.is-area-selecting .selection, .is-area-selecting .selection-members, .is-editing-text .selection { display: none; }
 .canvas-heading #selection-tool { width: auto; max-width: 100%; font-size: .6875rem; padding: 4px 6px; background: transparent; border-color: transparent; cursor: pointer; }
 .canvas-heading #selection-tool:hover, .canvas-heading #selection-tool:focus-visible { background: var(--theme-surface-subtle); }
 .canvas-heading #selection-tool option { background: var(--theme-surface-elevated); color: var(--theme-text); }
@@ -266,8 +275,9 @@ body.theme-night .canvas-context-menu > .danger-button:is(:hover, :focus-visible
 .control-caption { color: var(--theme-text-muted); }
 #complexity { width: auto; height: 28px; padding: 3px 5px; border-color: transparent; background: transparent; font-size: inherit; cursor: pointer; }
 #complexity:hover { border-color: var(--theme-border-soft); }
-#generate { width: 30px; height: 30px; background: var(--theme-accent); color: var(--theme-text-on-accent); border-radius: 6px; }
-#generate:hover { background: var(--theme-accent-hover); }
+#generate { width: 30px; height: 30px; background: var(--theme-action-background, var(--theme-accent)); color: var(--theme-action-text, var(--theme-text-on-accent)); border-color: var(--theme-action-border, transparent); border-radius: 6px; }
+#generate:hover:not(:disabled) { background: var(--theme-action-hover, var(--theme-accent-hover)); }
+#generate:active:not(:disabled) { background: var(--theme-action-active, var(--theme-accent-hover)); }
 .inspector { min-width: 0; min-height: 0; overflow-y: auto; padding: 0 0 8px 12px; border-left: 1px solid var(--theme-border-soft); scrollbar-width: thin; }
 .inspector-heading { position: sticky; top: 0; z-index: 2; background: var(--theme-background); justify-content: space-between; margin-bottom: 6px; }
 .inspector-heading h2 { font-size: 0.75rem; font-weight: 600; margin: 0; }
@@ -402,15 +412,31 @@ input[type="color"] { width: 28px; height: 28px; padding: 3px !important; cursor
 .object-actions > span { flex: 1; }
 .object-actions .ui-icon { width: 16px; height: 16px; }
 .danger-button:hover { color: var(--theme-danger); }
-/* Always in flow: collapsing it when empty resized the canvas on every save. */
-#status { color: var(--theme-text-muted); font-size: 0.625rem; line-height: 1.4; min-height: 14px; }
+/* Floats over the canvas corner, so messages never take height from (or resize) the canvas. */
+#status { position: absolute; z-index: 2; left: calc(var(--canvas-ruler-size) + 8px); bottom: 8px; max-width: calc(100% - var(--canvas-ruler-size) - 16px); color: var(--theme-text-muted); font-size: 0.625rem; line-height: 1.4; pointer-events: none; }
+#status:not(:empty) { padding: 2px 8px; border-radius: 6px; background: var(--theme-surface-elevated); box-shadow: 0 1px 4px var(--theme-shadow-color-subtle); }
 .check { flex-direction: row; align-items: center; }
 .check input { width: auto; accent-color: var(--theme-accent); }
 .actions { display: flex; align-items: center; gap: 6px; }
-dialog { background: var(--theme-surface-elevated); color: var(--theme-text); border: 1px solid var(--theme-border); border-radius: 10px; width: min(760px, 92vw); }
-dialog::backdrop { background: var(--theme-overlay-strong); }
-dialog h2 { font-size: 0.9375rem; margin: 0 0 12px; }
-dialog .actions { justify-content: flex-end; margin-top: 12px; }
+/* Same look as Hikari's shared dialog (ui/css/overrides/universal-dialogs.css). */
+dialog { background: var(--theme-surface-elevated); color: var(--theme-text); border: 1px solid transparent; border-radius: 20px; padding: 20px; width: min(760px, 92vw); box-shadow: 0 24px 58px var(--theme-overlay); }
+body.theme-night dialog { border-color: var(--theme-border); }
+dialog::backdrop { background: var(--theme-overlay); }
+body.theme-night dialog::backdrop { background: var(--theme-overlay-strong); }
+dialog h2 { margin: 0 0 16px; padding-inline-end: 40px; color: var(--theme-text-strong); font-size: 1.125rem; font-weight: 500; line-height: 1.3; }
+dialog .dialog-close { position: absolute; top: 16px; right: 16px; width: 32px; height: 32px; padding: 0; display: grid; place-items: center; color: var(--theme-text-muted); }
+dialog label { gap: 6px; margin-bottom: 18px; color: var(--theme-text-strong); font-size: 0.8125rem; font-weight: 500; }
+dialog :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]), select, textarea) { border-radius: 10px; padding: 8px 10px; background: var(--theme-control-background); }
+dialog .actions { justify-content: flex-end; gap: 8px; margin-top: 16px; }
+dialog .actions > button { border-radius: 999px; padding: 8px 16px; background: var(--theme-fill); }
+dialog .actions > button:hover:not(:disabled) { background: var(--theme-fill-strong); }
+dialog .actions > button[type="submit"] { background: var(--theme-accent); color: var(--theme-text-on-accent); }
+dialog .actions > button[type="submit"]:hover:not(:disabled) { background: var(--theme-accent-hover); }
+/* Export offers three equal formats, so none of them is the one primary action. */
+dialog .actions > button[type="submit"][data-illustration-task="export"] { background: var(--theme-fill); color: inherit; }
+dialog .actions > button[type="submit"][data-illustration-task="export"]:hover:not(:disabled) { background: var(--theme-fill-strong); }
+dialog .actions > button.danger-button { background: var(--theme-danger-wash); color: var(--theme-danger); }
+dialog .actions > button.danger-button:hover:not(:disabled) { background: var(--theme-danger-soft); }
 #illustration-action-dialog, #png-export-dialog { width: min(360px, 92vw); }
 #png-export-hint { color: var(--theme-text-muted); font-size: 0.75rem; }
 #illustration-action-dialog .actions { flex-wrap: wrap; }

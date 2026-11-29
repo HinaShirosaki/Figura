@@ -1,5 +1,8 @@
-import { createPresentation } from "./i18n.mjs";
-const i18nUi = createPresentation("figura");
+import { createPresentation } from './i18n.mjs';
+import { installIllustrationContextMenu } from './workspace-tools.mjs';
+
+const i18nUi = createPresentation('figura');
+
 // Copied from the public-API Gel rail adapter; no host source imports.
 const DEFAULT_WIDTH = 280;
 const DEFAULT_MIN = 240;
@@ -245,4 +248,140 @@ export function initPluginLeftRailResizer({
     ensureHandle,
     destroy
   };
+}
+
+function installIllustrationMenu({ document, workspace, manageIllustration, exportFigure, status }) {
+  const $ = id => document.getElementById(id);
+  const list = $('illustrations');
+  const dialog = $('illustration-action-dialog'), form = $('illustration-action-form');
+  const name = $('illustration-new-name'), cancel = $('cancel-illustration-action'), error = $('illustration-action-error');
+  const tasks = [...form.querySelectorAll('[data-illustration-task]')];
+  const submitButtons = [...form.querySelectorAll('button[type="submit"]')];
+  let target, saving = false;
+
+  function focusRow(id) {
+    const row = [...list.children].find(button => button.dataset.illustrationId === id)
+      || list.querySelector('[aria-pressed="true"]') || $('illustration-search');
+    row.focus({ preventScroll: true });
+  }
+  function showError(message = '') {
+    i18nUi.setOwnedText(error, message);
+    error.hidden = !message;
+  }
+  function openDialog(action, id) {
+    const entry = workspace.getLibrary().illustrations.find(item => item.id === id);
+    if (!entry) return;
+    target = { action, id };
+    for (const element of tasks) element.hidden = !element.dataset.illustrationTask.split(' ').includes(action);
+    for (const button of submitButtons) button.disabled = button.hidden;
+    i18nUi.setText($('illustration-action-name'), entry.title || i18nUi.message('Untitled figure'));
+    name.disabled = action !== 'rename';
+    name.value = entry.title;
+    showError();
+    dialog.showModal();
+    if (action === 'rename') { name.focus(); name.select(); }
+    else (action === 'export' ? submitButtons.find(button => !button.hidden) : cancel).focus();
+  }
+
+  const contextMenu = installIllustrationContextMenu({ document, focusRow, status,
+    getActions: id => ({
+      export: { enabled: true, run: () => openDialog('export', id) },
+      duplicate: { enabled: workspace.getLibrary().illustrations.length < 100, run: async () => {
+        const result = await manageIllustration('duplicate', id);
+        if (result?.ok) focusRow(result.illustration_id);
+      } },
+      rename: { enabled: true, run: () => openDialog('rename', id) },
+      delete: { enabled: true, run: () => openDialog('delete', id) }
+    })
+  });
+  cancel.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('cancel', event => { if (saving) event.preventDefault(); });
+  dialog.addEventListener('close', () => {
+    if (!dialog.open && target) { focusRow(target.id); target = null; }
+  });
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!target || saving) return;
+    const { action, id } = target;
+    if (action === 'export') {
+      if (!event.submitter?.value) return;
+      dialog.close();
+      await exportFigure(event.submitter.value, id);
+      return;
+    }
+    const title = name.value.trim();
+    if (action === 'rename' && !title) {
+      showError('Enter an illustration name.');
+      name.focus();
+      return;
+    }
+    saving = true;
+    cancel.disabled = true;
+    submitButtons.forEach(button => { button.disabled = true; });
+    showError();
+    try {
+      const result = await manageIllustration(action, id, title);
+      if (result?.ok) dialog.close();
+      else showError(result?.error);
+    } finally {
+      saving = false;
+      cancel.disabled = false;
+      submitButtons.forEach(button => { button.disabled = button.hidden; });
+    }
+  });
+  return contextMenu;
+}
+
+export function createIllustrationLibraryView({ document, workspace, exportFigure, flushImagePreferences, renderAssets, status }) {
+  const $ = id => document.getElementById(id);
+
+  function renderIllustrations(library = workspace.getLibrary()) {
+    if (!library) return;
+    const list = $('illustrations'), scrollTop = list.scrollTop;
+    const focusedId = document.activeElement?.dataset.illustrationId;
+    const query = $('illustration-search').value.trim().toLowerCase();
+    const entries = library.illustrations.filter(item => item.title.toLowerCase().includes(query));
+    const rows = document.createDocumentFragment();
+    for (const entry of entries) {
+      const button = document.createElement('button'); button.type = 'button';
+      button.className = `illustration-row${entry.id === library.active_illustration_id ? ' is-active' : ''}`;
+      button.dataset.illustrationId = entry.id; button.setAttribute('aria-pressed', String(entry.id === library.active_illustration_id));
+      button.setAttribute('aria-haspopup', 'menu');
+      i18nUi.setAttribute(button, "title", (entry.title || i18nUi.message("Untitled figure")));
+      const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); icon.setAttribute('viewBox', '0 0 24 24'); icon.setAttribute('aria-hidden', 'true');
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path'); path.setAttribute('d', 'M5 3h14v18H5zM8 16l3-4 3 3 2-2'); icon.append(path);
+      const title = document.createElement('span'); i18nUi.setText(title, (entry.title || i18nUi.message("Untitled figure")));
+      button.append(icon, title); button.addEventListener('click', () => {
+        if (workspace.getLibrary().active_illustration_id !== entry.id) void manageIllustration('open', entry.id);
+      });
+      rows.append(button);
+    }
+    if (!entries.length) { const empty = document.createElement('p'); empty.className = 'rail-note'; i18nUi.setText(empty, i18nUi.message("No illustrations match your search.")); rows.append(empty); }
+    list.replaceChildren(rows);
+    list.scrollTop = scrollTop;
+    if (focusedId) [...list.children].find(button => button.dataset.illustrationId === focusedId)?.focus({ preventScroll: true });
+  }
+  async function manageIllustration(action, id, title) {
+    try {
+      await flushImagePreferences();
+      const result = await workspace.manage(action, id, title);
+      if (!result.ok) status(result.error);
+      else if (action === 'create' || action === 'duplicate') { $('illustration-search').value = ''; renderIllustrations(); }
+      return result;
+    } catch (error) { status(error.message); return { ok: false, error: error.message }; }
+  }
+  const illustrationMenu = installIllustrationMenu({ document, workspace, manageIllustration, exportFigure, status });
+  // The left rail switches between the figure library and the shared assets.
+  function showLibrary(view) {
+    illustrationMenu.close();
+    for (const node of document.querySelectorAll('[data-library-view]')) node.hidden = node.dataset.libraryView !== view;
+    $('illustrations-view-tab').setAttribute('aria-pressed', String(view !== 'assets')); $('assets-view-tab').setAttribute('aria-pressed', String(view === 'assets'));
+    if (view === 'assets') renderAssets();
+  }
+  $('illustrations-view-tab').addEventListener('click', () => showLibrary('illustrations'));
+  $('assets-view-tab').addEventListener('click', () => showLibrary('assets'));
+  $('illustration-search').addEventListener('input', () => { $('illustrations').scrollTop = 0; renderIllustrations(); });
+  $('new-illustration').addEventListener('click', () => void manageIllustration('create'));
+
+  return { render: renderIllustrations, show: showLibrary };
 }
