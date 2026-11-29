@@ -1,6 +1,7 @@
 // Spanish preview; other messages fall back to English.
 (function(root){root.HikariUiSpanish={...(root.HikariUiSpanish||{}),figura:{
   "pngExport.title": "Exportar PNG",
+  "dialog.close": "Cerrar",
   "pngExport.resolution": "Resolución (PPI)",
   "pngExport.hint": "Ajusta la resolución de impresión con las dimensiones actuales en píxeles.",
   "illustrationMenu.actions": "Acciones de ilustración",
@@ -67,6 +68,8 @@
   "full.116f13cc": "Ajustar",
   "full.658f3664": "Copiar",
   "full.574902c": "Grupo",
+  "full.42453e5a": "Editar grupo",
+  "full.11369292": "Terminar de editar el grupo",
   "full.fe07306": "Nombre",
   "full.48052f86": "Componentes pegados",
   "full.e6c29a22": "Preparando PowerPoint…",
@@ -101,5 +104,7 @@
   "full.eb1ceb18": "He revisado estas imágenes y no contienen texto. Las etiquetas van en capas de texto separadas.",
   "full.e12e1e4c": "Importando {p0} de {p1}…",
   "full.1e1c2052": "Se importaron {p0} de {p1} recursos. {p2}",
-  "full.a5d2a35f": "{count} recursos importados"
+  "full.a5d2a35f": "{count} recursos importados",
+  "full.e760f205": "Suelte para colocarlo en el lienzo",
+  "full.174f534b": "Suelte imágenes para guardarlas como recursos"
 }};if(typeof module==='object'&&module.exports)module.exports=root.HikariUiSpanish;}(typeof window==='object'?window:globalThis));

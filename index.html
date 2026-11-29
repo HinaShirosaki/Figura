@@ -91,11 +91,14 @@
                 <g class="canvas-ruler-marks"></g><path class="canvas-ruler-cursor" hidden></path>
               </svg>
               <div id="main-canvas" class="canvas-stage" data-canvas="main"></div>
+              <footer id="status" role="status" aria-live="polite"><span data-i18n="figura.full.8e86406f">Opening illustration…</span></footer>
               <div id="selection-toolbar" class="selection-toolbar" role="toolbar" aria-label="Illustration tools" aria-orientation="horizontal" hidden data-i18n-aria-label="figura.full.febdba08">
+                <button id="selection-edit-group" type="button" class="icon-button" data-selection-action="edit-group" data-icon="edit" title="Edit group" aria-label="Edit group" data-i18n-title="figura.full.42453e5a" data-i18n-aria-label="figura.full.42453e5a" hidden></button>
                 <button type="button" class="icon-button" data-selection-action="group" data-icon="group" title="Group selection (⌘G / Ctrl+G)" aria-label="Group selection" data-i18n-title="figura.full.2e0a8670" data-i18n-aria-label="figura.full.2df3bdea"></button>
                 <button type="button" class="icon-button" data-selection-action="ungroup" data-icon="ungroup" title="Ungroup (⌘⇧G / Ctrl+Shift+G)" aria-label="Ungroup" data-i18n-title="figura.full.8fc6a9b3" data-i18n-aria-label="figura.full.460af6ed"></button>
                 <span class="selection-toolbar-separator" aria-hidden="true"></span>
                 <button id="selection-align" type="button" class="icon-button" data-selection-action="align" data-icon="align" title="Align and distribute" aria-label="Align and distribute" aria-expanded="false" aria-controls="align-menu" data-i18n-title="figura.full.d67ce352" data-i18n-aria-label="figura.full.d67ce352"></button>
+                <button type="button" data-selection-action="done-group" hidden><span data-i18n="figura.full.11369292">Done editing group</span></button>
               </div>
             </div>
           </div>
@@ -169,7 +172,6 @@
             </div>
         </aside>
       </div>
-      <footer id="status" role="status" aria-live="polite"><span data-i18n="figura.full.8e86406f">Opening illustration…</span></footer>
     </section>
   </main>
   <div id="canvas-context-menu" class="canvas-context-menu" role="menu" aria-label="Component actions" hidden data-i18n-aria-label="figura.full.a209decb">
@@ -207,7 +209,7 @@
       <button type="submit" data-illustration-task="export" value="pptx"><span data-i18n="figura.full.10bab578">PowerPoint</span></button>
       <button type="submit" data-illustration-task="delete" class="danger-button"><span data-i18n="figura.illustrationMenu.confirmDelete">Delete</span></button>
     </div>
-  </form></dialog>
+  <button type="button" class="icon-button dialog-close" data-icon="close" data-dialog-close title="Close" aria-label="Close" data-i18n-title="figura.dialog.close" data-i18n-aria-label="figura.dialog.close"></button></form></dialog>
   <dialog id="png-export-dialog" aria-labelledby="png-export-title"><form method="dialog">
     <h2 id="png-export-title" data-i18n="figura.pngExport.title">Export PNG</h2>
     <label>
@@ -220,7 +222,7 @@
       <button id="cancel-png-export" type="button" data-i18n="figura.full.35afca3b">Cancel</button>
       <button id="confirm-png-export" type="submit" value="export" data-i18n="figura.full.e86349d3">Export</button>
     </div>
-  </form></dialog>
+  <button type="button" class="icon-button dialog-close" data-icon="close" data-dialog-close title="Close" aria-label="Close" data-i18n-title="figura.dialog.close" data-i18n-aria-label="figura.dialog.close"></button></form></dialog>
   <input id="asset-input" type="file" accept="image/svg+xml,image/png,image/jpeg,image/webp" multiple hidden>
   <input id="asset-folder-input" type="file" webkitdirectory hidden>
   <dialog id="raster-dialog" aria-labelledby="raster-title"><form id="raster-form">
@@ -230,20 +232,20 @@
     <p id="raster-dimensions" role="status"></p>
     <label id="text-free-review" class="check"><input id="text-free" type="checkbox" required><span id="raster-text-free-label" data-i18n="figura.full.4e019848">I inspected this image and it contains no text. Labels belong in separate text layers.</span></label>
     <p id="raster-error" role="alert"></p><div class="actions"><button type="button" id="cancel-raster"><span data-i18n="figura.full.35afca3b">Cancel</span></button><button id="confirm-raster" type="submit"><span data-i18n="figura.full.91b7bafc">Add artwork</span></button></div>
-  </form></dialog>
+  <button type="button" class="icon-button dialog-close" data-icon="close" data-dialog-close title="Close" aria-label="Close" data-i18n-title="figura.dialog.close" data-i18n-aria-label="figura.dialog.close"></button></form></dialog>
   <dialog id="save-asset-dialog" aria-labelledby="save-asset-title"><form id="save-asset-form">
     <h2 id="save-asset-title"><span data-i18n="figura.full.25246562">Save reusable component</span></h2>
     <label><span data-i18n="figura.full.fe07306">Name</span><input id="asset-name" maxlength="200" required></label>
     <label><span data-i18n="figura.assets.description">Description (optional)</span><textarea id="asset-description" rows="4" maxlength="2000"></textarea></label>
     <p id="asset-save-error" role="alert"></p><div class="actions"><button id="remove-asset" type="button" class="icon-button danger-button" data-icon="trash" hidden></button><button id="cancel-save-asset" type="button"><span data-i18n="figura.full.35afca3b">Cancel</span></button><button id="confirm-save-asset" type="submit"><span data-i18n="figura.full.62cf0158">Save asset</span></button></div>
-  </form></dialog>
+  <button type="button" class="icon-button dialog-close" data-icon="close" data-dialog-close title="Close" aria-label="Close" data-i18n-title="figura.dialog.close" data-i18n-aria-label="figura.dialog.close"></button></form></dialog>
   <dialog id="generate-asset-dialog" aria-labelledby="generate-asset-title"><form id="generate-asset-form">
     <h2 id="generate-asset-title"><span data-i18n="figura.full.d5e79aa2">Generate asset</span></h2>
     <label><span data-i18n="figura.full.b2a4f44">Describe the component</span><textarea id="generate-asset-description" rows="4" maxlength="2000" required></textarea></label>
     <label><span data-i18n="figura.full.b1146843">Image style</span><select id="generate-asset-style"></select></label>
     <p id="generate-asset-error" role="alert"></p>
     <div class="actions"><button id="cancel-generate-asset" type="button"><span data-i18n="figura.full.35afca3b">Cancel</span></button><button id="confirm-generate-asset" type="submit"><span data-i18n="figura.full.663b5409">Generate with Codex</span></button></div>
-  </form></dialog>
+  <button type="button" class="icon-button dialog-close" data-icon="close" data-dialog-close title="Close" aria-label="Close" data-i18n-title="figura.dialog.close" data-i18n-aria-label="figura.dialog.close"></button></form></dialog>
   <dialog id="generate-here-dialog" aria-labelledby="generate-here-title"><form id="generate-here-form">
     <h2 id="generate-here-title"><span data-i18n="figura.generateHere.title">Generate here</span></h2>
     <label><span data-i18n="figura.full.b2a4f44">Describe the component</span><textarea id="generate-here-description" rows="4" maxlength="2000" required></textarea></label>
@@ -251,7 +253,7 @@
     <label><span data-i18n="figura.full.b1146843">Image style</span><select id="generate-here-style"></select></label>
     <p id="generate-here-error" role="alert"></p>
     <div class="actions"><button id="cancel-generate-here" type="button"><span data-i18n="figura.full.35afca3b">Cancel</span></button><button id="confirm-generate-here" type="submit"><span data-i18n="figura.full.663b5409">Generate with Codex</span></button></div>
-  </form></dialog>
+  <button type="button" class="icon-button dialog-close" data-icon="close" data-dialog-close title="Close" aria-label="Close" data-i18n-title="figura.dialog.close" data-i18n-aria-label="figura.dialog.close"></button></form></dialog>
   <script src="hikari.js"></script>
   <script src="vendor/cropperjs/cropper.min.js"></script>
   <script src="./locales/en.js"></script>

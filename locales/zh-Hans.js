@@ -1,6 +1,7 @@
 // Simplified Chinese preview; other messages fall back to English.
 (function(root){const all=root.HikariUiTranslations=root.HikariUiTranslations||{};all["zh-Hans"]={...(all["zh-Hans"]||{}),figura:{
   "pngExport.title": "导出 PNG",
+  "dialog.close": "关闭",
   "pngExport.resolution": "分辨率（PPI）",
   "pngExport.hint": "以当前像素尺寸设置打印分辨率。",
   "illustrationMenu.actions": "插图操作",
@@ -198,6 +199,8 @@
   "full.2df3bdea": "组合选择",
   "full.8fc6a9b3": "取消分组（⌘⇧G / Ctrl+Shift+G）",
   "full.460af6ed": "取消分组",
+  "full.42453e5a": "编辑组",
+  "full.11369292": "完成组编辑",
   "full.d67ce352": "对齐和分布",
   "full.5e7d57e": "对齐",
   "full.486b6923": "对齐所选项目",
@@ -461,5 +464,7 @@
   "full.eb1ceb18": "我已检查这些图像，其中不含文本。标签应放在单独的文本图层中。",
   "full.e12e1e4c": "正在导入第 {p0} 个，共 {p1} 个…",
   "full.1e1c2052": "已导入 {p0}/{p1} 个素材。{p2}",
-  "full.a5d2a35f": "已导入 {count} 个素材"
+  "full.a5d2a35f": "已导入 {count} 个素材",
+  "full.e760f205": "拖入以放置到画布上",
+  "full.174f534b": "拖入图像以保存为素材"
 }};if(typeof module==='object'&&module.exports)module.exports=all;}(typeof window==='object'?window:globalThis));

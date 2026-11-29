@@ -1,5 +1,6 @@
 (function (root) { root.HikariUiEnglish = { ...(root.HikariUiEnglish || {}), figura: {
   "pngExport.title": "Export PNG",
+  "dialog.close": "Close",
   "pngExport.resolution": "Resolution (PPI)",
   "pngExport.hint": "Sets print resolution at the current pixel dimensions.",
   "illustrationMenu.actions": "Illustration actions",
@@ -197,6 +198,8 @@
   "full.2df3bdea": "Group selection",
   "full.8fc6a9b3": "Ungroup (⌘⇧G / Ctrl+Shift+G)",
   "full.460af6ed": "Ungroup",
+  "full.42453e5a": "Edit group",
+  "full.11369292": "Done editing group",
   "full.d67ce352": "Align and distribute",
   "full.5e7d57e": "Align",
   "full.486b6923": "Align selected items",
@@ -461,4 +464,6 @@
   "full.e12e1e4c": "Importing {p0} of {p1}…",
   "full.1e1c2052": "Imported {p0} of {p1} assets. {p2}",
   "full.a5d2a35f": "{count} assets imported",
+  "full.e760f205": "Drop to place it on the canvas",
+  "full.174f534b": "Drop images to save them as assets"
 } }; if (typeof module === 'object' && module.exports) module.exports = root.HikariUiEnglish; }(typeof window === "object" ? window : globalThis));

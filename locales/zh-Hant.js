@@ -1,6 +1,7 @@
 // Traditional Chinese preview; other messages fall back to English.
 (function(root){const all=root.HikariUiTranslations=root.HikariUiTranslations||{};all["zh-Hant"]={...(all["zh-Hant"]||{}),figura:{
   "pngExport.title": "匯出 PNG",
+  "dialog.close": "關閉",
   "pngExport.resolution": "解析度（PPI）",
   "pngExport.hint": "以目前的像素尺寸設定列印解析度。",
   "illustrationMenu.actions": "插圖操作",
@@ -198,6 +199,8 @@
   "full.2df3bdea": "群組選取",
   "full.8fc6a9b3": "取消群組（⌘⇧G / Ctrl+Shift+G）",
   "full.460af6ed": "取消群組",
+  "full.42453e5a": "編輯群組",
+  "full.11369292": "完成群組編輯",
   "full.d67ce352": "對齊與分佈",
   "full.5e7d57e": "對齊",
   "full.486b6923": "對齊所選項目",
@@ -461,5 +464,7 @@
   "full.eb1ceb18": "我已檢查這些影像，其中不含文字。標籤應置於獨立的文字圖層。",
   "full.e12e1e4c": "正在匯入第 {p0} 個，共 {p1} 個…",
   "full.1e1c2052": "已匯入 {p0}/{p1} 個素材。{p2}",
-  "full.a5d2a35f": "已匯入 {count} 個素材"
+  "full.a5d2a35f": "已匯入 {count} 個素材",
+  "full.e760f205": "拖入以放置到畫布上",
+  "full.174f534b": "拖入影像以儲存為素材"
 }};if(typeof module==='object'&&module.exports)module.exports=all;}(typeof window==='object'?window:globalThis));

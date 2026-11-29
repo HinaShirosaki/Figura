@@ -92,6 +92,11 @@ On Windows use Ctrl in place of ⌘.
 
 ## How Codex draws
 
+- **Artwork first:** illustration requests depict recognizable subjects and
+  actions with reusable assets, SVG or generated components, then add concise
+  editable labels. The final review checks that prose and generic labeled boxes
+  have not replaced the requested visuals. Text-only requests and label edits
+  keep their requested scope.
 - **Detail** (Simple, Standard, Detailed) sets how much scientific detail the
   brief asks for. It is saved per figure and does not redraw existing artwork.
 - **Renderer per component:** SVG for arrows, panels and exact geometry,
@@ -102,6 +107,9 @@ On Windows use Ctrl in place of ⌘.
   stylized subjects qualify whenever they can be placed as separate images
   without sacrificing precision or editability. **Image style** and **Style
   notes** steer new generated images only.
+- **Automatic** prefers SVG when it depicts the subject clearly, and can choose
+  image generation directly when the required appearance calls for it; it does
+  not require a failed SVG draft first.
 - **Image generation** uses the signed-in Codex; there is no separate provider or
   API key. Hikari imports results from Codex's own `generated_images` folder and
   stores the bytes in the figure. If generation is unavailable, Codex says so and
@@ -119,8 +127,8 @@ On Windows use Ctrl in place of ⌘.
   prompts once if the step is skipped; artwork already saved is kept either way.
 
 Codex reaches the canvas through Hikari's `plugin_canvas` MCP tool. The drawing
-instructions live in [agent/workflow.mjs](agent/workflow.mjs) and the request
-schema in [agent/canvas-contract.mjs](agent/canvas-contract.mjs); both are
+instructions and request schema live in
+[agent/figure-agent.mjs](agent/figure-agent.mjs); both are
 returned on every canvas read. See **Agent tools** in the user guide for the
 action reference.
 
@@ -151,10 +159,15 @@ scratch canvases migrate automatically.
 
 ## Development
 
-[index.html](index.html) loads [main.mjs](main.mjs). The document model is in
-[model.mjs](model.mjs), saving in [workspace.mjs](workspace.mjs) and
-[library.mjs](library.mjs), and PowerPoint export in
-[powerpoint.mjs](powerpoint.mjs). `vendor/` bundles Cropper.js 1.6.2,
+[index.html](index.html) loads [main.mjs](main.mjs), which connects the workspace
+to the canvas, layer inspector, and host. [canvas-view.mjs](canvas-view.mjs)
+renders the canvas, and [canvas-gestures.mjs](canvas-gestures.mjs) handles pointer
+editing. [model.mjs](model.mjs) validates figure data and edit operations.
+[workspace.mjs](workspace.mjs) serializes changes to the [illustration library](library.mjs)
+and [reusable assets](reusable-assets.mjs). [figure-export.mjs](figure-export.mjs)
+handles SVG, PNG, and PowerPoint exports.
+
+`vendor/` bundles Cropper.js 1.6.2,
 PptxGenJS 4.0.1 (both MIT) and the Inter font, so everything works offline.
 [icon.svg](icon.svg) is the dock icon; Hikari tints it to the current theme.
 
